@@ -1,0 +1,77 @@
+name: Kasam APK Derle
+
+on:
+  push:
+    branches: [ main ]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Kodu çek
+        uses: actions/checkout@v4
+
+      - name: Node.js kur
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: JDK 17 kur
+        uses: actions/setup-java@v4
+        with:
+          distribution: 'temurin'
+          java-version: '17'
+
+      - name: Android SDK araçlarını kur
+        uses: android-actions/setup-android@v4
+
+      - name: NPM bağımlılıklarını yükle
+        run: npm install
+
+      - name: Android projesini oluştur / senkronize et
+        run: |
+          if [ ! -d "android" ]; then
+            npx cap add android
+          fi
+          npx cap sync android
+
+      - name: Gerekli Android SDK paketlerini tespit et ve kur
+        run: |
+          COMPILE_SDK=$(grep -oE "compileSdkVersion *= *[0-9]+" android/variables.gradle | grep -oE "[0-9]+")
+          BUILD_TOOLS=$(grep -oE "buildToolsVersion *= *'[0-9.]+'" android/variables.gradle | grep -oE "[0-9.]+")
+          echo "compileSdk=$COMPILE_SDK  buildTools=$BUILD_TOOLS"
+          yes | sdkmanager --licenses > /dev/null 2>&1 || true
+          sdkmanager "platform-tools" "platforms;android-$COMPILE_SDK" "build-tools;$BUILD_TOOLS"
+
+      - name: local.properties oluştur
+        run: echo "sdk.dir=$ANDROID_HOME" > android/local.properties
+
+      - name: gradlew çalıştırma izni ver
+        run: chmod +x android/gradlew
+
+      - name: APK derle
+        working-directory: android
+        run: ./gradlew assembleDebug --no-daemon
+
+      - name: APK'yı hazırla
+        run: |
+          mkdir -p output
+          cp android/app/build/outputs/apk/debug/app-debug.apk output/Kasam.apk
+
+      - name: APK'yı Actions çıktısı (artifact) olarak yükle
+        uses: actions/upload-artifact@v4
+        with:
+          name: Kasam-apk
+          path: output/Kasam.apk
+
+      - name: İndirilebilir sürüm (Release) oluştur
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: build-${{ github.run_number }}
+          name: "Kasam - Derleme #${{ github.run_number }}"
+          body: "Otomatik derleme. Commit: ${{ github.sha }}"
+          files: output/Kasam.apk
