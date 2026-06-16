@@ -1,0 +1,17 @@
+{
+  "name": "kasam-app",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Kasam - Yatirim Takip Uygulamasi (Capacitor Android sarmalayici)",
+  "scripts": {
+    "android": "npx cap add android",
+    "sync": "npx cap sync android"
+  },
+  "dependencies": {
+    "@capacitor/core": "*",
+    "@capacitor/android": "*"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "*"
+  }
+}
