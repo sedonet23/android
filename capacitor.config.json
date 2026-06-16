@@ -1,0 +1,8 @@
+{
+  "appId": "com.kasam.app",
+  "appName": "Kasam",
+  "webDir": "www",
+  "server": {
+    "androidScheme": "https"
+  }
+}
