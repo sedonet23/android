@@ -20,11 +20,11 @@ jobs:
         with:
           node-version: '20'
 
-      - name: JDK 17 kur
+      - name: JDK 21 kur
         uses: actions/setup-java@v4
         with:
           distribution: 'temurin'
-          java-version: '17'
+          java-version: '21'
 
       - name: Android SDK araçlarını kur
         uses: android-actions/setup-android@v4
