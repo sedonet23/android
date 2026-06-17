@@ -43,6 +43,12 @@ jobs:
           if [ ! -d "android" ]; then
             npx cap add android
           fi
+          npm install @capacitor/assets
+          
+          # TAM BURAYA BU YENİ SATIRI EKLEYİN (Eski logoları kökten siler):
+          rm -rf android/app/src/main/res/mipmap*
+          
+          npx capacitor-assets generate --android
           npx cap sync android
 
       - name: Kotlin stdlib çakışmasını düzelt
