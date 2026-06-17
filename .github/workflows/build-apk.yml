@@ -39,13 +39,17 @@ jobs:
           fi
           npx cap sync android
 
-      - name: Gerekli Android SDK paketlerini tespit et ve kur
+      - name: Android SDK lisanslarını kabul et ve gerekli paketleri kur
         run: |
-          COMPILE_SDK=$(grep -oE "compileSdkVersion *= *[0-9]+" android/variables.gradle | grep -oE "[0-9]+")
-          BUILD_TOOLS=$(grep -oE "buildToolsVersion *= *'[0-9.]+'" android/variables.gradle | grep -oE "[0-9.]+")
-          echo "compileSdk=$COMPILE_SDK  buildTools=$BUILD_TOOLS"
           yes | sdkmanager --licenses > /dev/null 2>&1 || true
-          sdkmanager "platform-tools" "platforms;android-$COMPILE_SDK" "build-tools;$BUILD_TOOLS"
+          sdkmanager "platform-tools" || true
+          COMPILE_SDK=$(grep -oE "compileSdkVersion *= *[0-9]+" android/variables.gradle | grep -oE "[0-9]+" || true)
+          if [ -n "$COMPILE_SDK" ]; then
+            sdkmanager "platforms;android-$COMPILE_SDK" || true
+            echo "compileSdk tespit edildi: $COMPILE_SDK"
+          else
+            echo "compileSdk otomatik tespit edilemedi, Gradle derleme sırasında gerekeni kendisi indirecek"
+          fi
 
       - name: local.properties oluştur
         run: echo "sdk.dir=$ANDROID_HOME" > android/local.properties
