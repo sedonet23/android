@@ -3335,44 +3335,52 @@
 
         // ===== TAM VERİ YEDEKLEMESİ =====
         function tamYedekIndir() {
-            const portfoyAdet = JSON.parse(localStorage.getItem("kasam_portfoy") || "[]").length;
-            const fiyatAdet = JSON.parse(localStorage.getItem("kasam_fiyat_gecmisi") || "[]").length;
-            const varlikAdet = JSON.parse(localStorage.getItem("kasam_varlik_gecmisi") || "[]").length;
-            const alarmAdet = JSON.parse(localStorage.getItem("kasam_alarmlar") || "[]").length;
-            const hedefAdet = JSON.parse(localStorage.getItem("kasam_hedefler") || "[]").length;
+    try {
+        const portfoyAdet = JSON.parse(localStorage.getItem("kasam_portfoy") || "[]").length;
+        const fiyatAdet = JSON.parse(localStorage.getItem("kasam_fiyat_gecmisi") || "[]").length;
+        const varlikAdet = JSON.parse(localStorage.getItem("kasam_varlik_gecmisi") || "[]").length;
+        const alarmAdet = JSON.parse(localStorage.getItem("kasam_alarmlar") || "[]").length;
+        const hedefAdet = JSON.parse(localStorage.getItem("kasam_hedefler") || "[]").length;
 
-            if (!confirm(`💾 Yedek alınacak:\n\n📦 ${portfoyAdet} yatırım kaydı\n📈 ${fiyatAdet} fiyat geçmişi\n💰 ${varlikAdet} varlık geçmişi\n📢 ${alarmAdet} alarm\n🎯 ${hedefAdet} hedef\n\nDevam edilsin mi?`)) return;
+        if (!confirm(`💾 Yedek alınacak:\n\n📦 ${portfoyAdet} yatırım kaydı\n📈 ${fiyatAdet} fiyat geçmişi\n💰 ${varlikAdet} varlık geçmişi\n📢 ${alarmAdet} alarm\n🎯 ${hedefAdet} hedef\n\nDevam edilsin mi?`)) return;
 
-            const yedek = {
-                tip: "kasam_tam_yedek",
-                versiyon: 2,
-                tarih: new Date().toISOString(),
-                veri: {
-                    kasam_portfoy:          JSON.parse(localStorage.getItem("kasam_portfoy") || "[]"),
-                    kasam_alarmlar:         JSON.parse(localStorage.getItem("kasam_alarmlar") || "[]"),
-                    kasam_hedefler:         JSON.parse(localStorage.getItem("kasam_hedefler") || "[]"),
-                    kasam_fiyat_gecmisi:    JSON.parse(localStorage.getItem("kasam_fiyat_gecmisi") || "[]"),
-                    kasam_varlik_gecmisi:   JSON.parse(localStorage.getItem("kasam_varlik_gecmisi") || "[]"),
-                    kasam_son_fiyatlar:     JSON.parse(localStorage.getItem("kasam_son_fiyatlar") || "{}"),
-                    kasam_son_fiyat_zamani: localStorage.getItem("kasam_son_fiyat_zamani") || "",
-                    kasam_son_grafik_kayit: localStorage.getItem("kasam_son_grafik_kayit") || "",
-                    kasam_son_varlik_kayit: localStorage.getItem("kasam_son_varlik_kayit") || "",
-                    kasam_tema:             localStorage.getItem("kasam_tema") || "dark"
-                }
-            };
+        const yedek = {
+            tip: "kasam_tam_yedek",
+            versiyon: 2,
+            tarih: new Date().toISOString(),
+            veri: {
+                kasam_portfoy:          JSON.parse(localStorage.getItem("kasam_portfoy") || "[]"),
+                kasam_alarmlar:         JSON.parse(localStorage.getItem("kasam_alarmlar") || "[]"),
+                kasam_hedefler:         JSON.parse(localStorage.getItem("kasam_hedefler") || "[]"),
+                kasam_fiyat_gecmisi:    JSON.parse(localStorage.getItem("kasam_fiyat_gecmisi") || "[]"),
+                kasam_varlik_gecmisi:   JSON.parse(localStorage.getItem("kasam_varlik_gecmisi") || "[]"),
+                kasam_son_fiyatlar:     JSON.parse(localStorage.getItem("kasam_son_fiyatlar") || "{}"),
+                kasam_son_fiyat_zamani: localStorage.getItem("kasam_son_fiyat_zamani") || "",
+                kasam_son_grafik_kayit: localStorage.getItem("kasam_son_grafik_kayit") || "",
+                kasam_son_varlik_kayit: localStorage.getItem("kasam_son_varlik_kayit") || "",
+                kasam_tema:             localStorage.getItem("kasam_tema") || "dark"
+            }
+        };
 
-            const json = JSON.stringify(yedek, null, 2);
-            const blob = new Blob([json], { type: "application/json" });
-            const url = URL.createObjectURL(blob);
-            const a = document.createElement("a");
-            const simdi = new Date();
-            const dosyaAdi = `kasam_tam_yedek_${simdi.getFullYear()}-${(simdi.getMonth()+1).toString().padStart(2,'0')}-${simdi.getDate().toString().padStart(2,'0')}_${simdi.getHours().toString().padStart(2,'0')}${simdi.getMinutes().toString().padStart(2,'0')}.json`;
-            a.href = url;
-            a.download = dosyaAdi;
-            document.body.appendChild(a);
-            a.click();
-            document.body.removeChild(a);
-            URL.revokeObjectURL(url);
+        const json = JSON.stringify(yedek, null, 2);
+        const blob = new Blob([json], { type: "application/json" });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        const simdi = new Date();
+        const dosyaAdi = `kasam_tam_yedek_${simdi.getFullYear()}-${(simdi.getMonth()+1).toString().padStart(2,'0')}-${simdi.getDate().toString().padStart(2,'0')}_${simdi.getHours().toString().padStart(2,'0')}${simdi.getMinutes().toString().padStart(2,'0')}.json`;
+        a.href = url;
+        a.download = dosyaAdi;
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+
+        alert("✅ Yedek başarıyla indirildi!\n\nDosya adı: " + dosyaAdi);
+    } catch (e) {
+        console.error("Yedekleme hatası:", e);
+        alert("❌ Yedekleme hatası: " + e.message);
+    }
+}
 
 // Yedekleme durumunu göstermek için yardımcı fonksiyon
         function gosteriBildirim(mesaj, tip = "bilgi") {
