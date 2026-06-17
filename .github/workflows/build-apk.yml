@@ -75,7 +75,7 @@ jobs:
 
       - name: APK derle
         working-directory: android
-        run: ./gradlew assembleDebug --no-daemon
+        run: ./gradlew clean assembleDebug --no-daemon
 
       - name: APK'yı hazırla
         run: |
