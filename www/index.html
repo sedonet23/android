@@ -149,6 +149,93 @@
 
         .nav-buttons { display: flex; gap: 6px; align-items: center; }
 
+        .hamburger-btn {
+            background-color: var(--card-bg);
+            color: var(--text-color);
+            border: 1px solid var(--border);
+            width: 38px;
+            height: 38px;
+            border-radius: 6px;
+            font-size: 17px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .side-menu-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(0,0,0,0.5);
+            opacity: 0;
+            visibility: hidden;
+            transition: opacity 0.25s ease;
+            z-index: 99998;
+        }
+        .side-menu-overlay.acik { opacity: 1; visibility: visible; }
+
+        .side-menu {
+            position: fixed;
+            top: 0;
+            left: 0;
+            height: 100%;
+            width: 260px;
+            max-width: 80vw;
+            background: var(--card-bg);
+            border-right: 1px solid var(--border);
+            box-shadow: 3px 0 16px rgba(0,0,0,0.3);
+            transform: translateX(-100%);
+            transition: transform 0.25s ease;
+            z-index: 99999;
+            display: flex;
+            flex-direction: column;
+            padding: 16px 0;
+            overflow-y: auto;
+        }
+        .side-menu.acik { transform: translateX(0); }
+
+        .side-menu-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 16px 16px 18px;
+            border-bottom: 1px solid var(--border);
+            margin-bottom: 8px;
+        }
+        .side-menu-close {
+            background: transparent;
+            border: none;
+            color: var(--text-muted);
+            font-size: 20px;
+            cursor: pointer;
+            padding: 4px;
+        }
+
+        .side-menu-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            width: 100%;
+            text-align: left;
+            background: none;
+            border: none;
+            color: var(--text-color);
+            font-size: 15px;
+            font-weight: 500;
+            padding: 13px 18px;
+            cursor: pointer;
+            font-family: inherit;
+        }
+        .side-menu-item:hover { background: var(--panel-bg); }
+        .side-menu-item.btn-active { background: var(--accent-color); color: #000 !important; }
+
+        .side-menu-divider {
+            height: 1px;
+            background: var(--border);
+            margin: 8px 0;
+        }
+
         .btn {
             background: transparent;
             color: var(--text-color);
@@ -460,22 +547,32 @@
     <!-- Alarm Banner -->
     <div id="alarmBanner"></div>
 
+    <!-- Yan Menü (Drawer) -->
+    <div class="side-menu-overlay" id="sideMenuOverlay" onclick="menuKapat()"></div>
+    <div class="side-menu" id="sideMenu">
+        <div class="side-menu-header">
+            <span class="logo-main" style="font-size: 19px;">Kasam</span>
+            <button class="side-menu-close" onclick="menuKapat()">✕</button>
+        </div>
+        <button class="side-menu-item page-nav-btn" id="navHedef" onclick="sayfaDegistir('hedef'); menuKapat();">🎯 Hedef</button>
+        <button class="side-menu-item page-nav-btn" id="navAlarm" onclick="sayfaDegistir('alarm'); menuKapat();">📢 Alarm</button>
+        <div class="side-menu-divider"></div>
+        <button class="side-menu-item" onclick="tamYedekIndir(); menuKapat();" title="Tüm verileri yedekle">💾 Yedekle</button>
+        <button class="side-menu-item" onclick="document.getElementById('tamYedekDosya').click();" title="Yedekten geri yükle">📂 Geri Yükle</button>
+        <input type="file" id="tamYedekDosya" accept="application/json,.json" style="display:none" onchange="tamYedekYukle(event); menuKapat();">
+        <div class="side-menu-divider"></div>
+        <button class="side-menu-item" id="themeBtn" onclick="temaDegistir()">☀️ Açık</button>
+    </div>
+
     <div class="header">
         <div class="logo-area">
+            <button class="hamburger-btn" onclick="menuAc()" title="Menü">☰</button>
             <span class="logo-main">Kasam</span>
             <span class="logo-sub">SEDAT KARAGÖZ</span>
         </div>
-        <div style="display:flex; gap:6px; margin-left:auto; align-items:center;">
-            <button class="btn" onclick="tamYedekIndir()" style="font-size: 12px; padding: 6px 10px;" title="Tüm verileri yedekle">💾 Yedekle</button>
-            <button class="btn" onclick="document.getElementById('tamYedekDosya').click()" style="font-size: 12px; padding: 6px 10px;" title="Yedekten geri yükle">📂 Geri Yükle</button>
-            <input type="file" id="tamYedekDosya" accept="application/json,.json" style="display:none" onchange="tamYedekYukle(event)">
-            <button class="btn" id="themeBtn" onclick="temaDegistir()" style="font-size: 13px; padding: 6px 10px;">☀️ Açık</button>
-        </div>
         <div class="nav-buttons" style="width: 100%;">
-            <button class="btn btn-active" id="navYatirim" onclick="sayfaDegistir('yatirim')">💎 Yatırım</button>
-            <button class="btn" id="navButce" onclick="sayfaDegistir('butce')">📈 Grafik</button>
-            <button class="btn" id="navHedef" onclick="sayfaDegistir('hedef')">🎯 Hedef</button>
-            <button class="btn" id="navAlarm" onclick="sayfaDegistir('alarm')">📢 Alarm</button>
+            <button class="btn btn-active page-nav-btn" id="navYatirim" onclick="sayfaDegistir('yatirim')">💎 Yatırım</button>
+            <button class="btn page-nav-btn" id="navButce" onclick="sayfaDegistir('butce')">📈 Grafik</button>
         </div>
     </div>
 
@@ -952,10 +1049,20 @@
             atas: 21100, ataa: 20850
         };
 
+        // YAN MENÜ
+        function menuAc() {
+            document.getElementById('sideMenu').classList.add('acik');
+            document.getElementById('sideMenuOverlay').classList.add('acik');
+        }
+        function menuKapat() {
+            document.getElementById('sideMenu').classList.remove('acik');
+            document.getElementById('sideMenuOverlay').classList.remove('acik');
+        }
+
         // SAYFA GEÇİŞ
         function sayfaDegistir(sayfaIsmi) {
             document.querySelectorAll('.page-section').forEach(el => el.classList.remove('active-page'));
-            document.querySelectorAll('.nav-buttons .btn').forEach(b => b.classList.remove('btn-active'));
+            document.querySelectorAll('.page-nav-btn').forEach(b => b.classList.remove('btn-active'));
 
             if (sayfaIsmi === 'yatirim') {
                 document.getElementById('pageYatirim').classList.add('active-page');
@@ -3048,7 +3155,7 @@
 
             document.querySelectorAll('.page-section').forEach(el => el.classList.remove('active-page'));
             document.getElementById('pageAltinDetay').classList.add('active-page');
-            document.querySelectorAll('.nav-buttons .btn').forEach(b => b.classList.remove('btn-active'));
+            document.querySelectorAll('.page-nav-btn').forEach(b => b.classList.remove('btn-active'));
 
             // Yatirımlari filtreden bagimsiz bir kez yukle
             detayYatirimlariGoster(tur);
@@ -3335,98 +3442,46 @@
 
         // ===== TAM VERİ YEDEKLEMESİ =====
         function tamYedekIndir() {
-    const portfoyAdet = JSON.parse(localStorage.getItem("kasam_portfoy") || "[]").length;
-    const fiyatAdet = JSON.parse(localStorage.getItem("kasam_fiyat_gecmisi") || "[]").length;
-    const varlikAdet = JSON.parse(localStorage.getItem("kasam_varlik_gecmisi") || "[]").length;
-    const alarmAdet = JSON.parse(localStorage.getItem("kasam_alarmlar") || "[]").length;
-    const hedefAdet = JSON.parse(localStorage.getItem("kasam_hedefler") || "[]").length;
+            const portfoyAdet = JSON.parse(localStorage.getItem("kasam_portfoy") || "[]").length;
+            const fiyatAdet = JSON.parse(localStorage.getItem("kasam_fiyat_gecmisi") || "[]").length;
+            const varlikAdet = JSON.parse(localStorage.getItem("kasam_varlik_gecmisi") || "[]").length;
+            const alarmAdet = JSON.parse(localStorage.getItem("kasam_alarmlar") || "[]").length;
+            const hedefAdet = JSON.parse(localStorage.getItem("kasam_hedefler") || "[]").length;
 
-    if (!confirm(`💾 Yedek alınacak:\n\n📦 ${portfoyAdet} yatırım kaydı\n📈 ${fiyatAdet} fiyat geçmişi\n💰 ${varlikAdet} varlık geçmişi\n📢 ${alarmAdet} alarm\n🎯 ${hedefAdet} hedef\n\nDevam edilsin mi?`)) return;
+            if (!confirm(`💾 Yedek alınacak:\n\n📦 ${portfoyAdet} yatırım kaydı\n📈 ${fiyatAdet} fiyat geçmişi\n💰 ${varlikAdet} varlık geçmişi\n📢 ${alarmAdet} alarm\n🎯 ${hedefAdet} hedef\n\nDevam edilsin mi?`)) return;
 
-    const yedek = {
-        tip: "kasam_tam_yedek",
-        versiyon: 2,
-        tarih: new Date().toISOString(),
-        veri: {
-            kasam_portfoy: JSON.parse(localStorage.getItem("kasam_portfoy") || "[]"),
-            kasam_alarmlar: JSON.parse(localStorage.getItem("kasam_alarmlar") || "[]"),
-            kasam_hedefler: JSON.parse(localStorage.getItem("kasam_hedefler") || "[]"),
-            kasam_fiyat_gecmisi: JSON.parse(localStorage.getItem("kasam_fiyat_gecmisi") || "[]"),
-            kasam_varlik_gecmisi: JSON.parse(localStorage.getItem("kasam_varlik_gecmisi") || "[]"),
-            kasam_son_fiyatlar: JSON.parse(localStorage.getItem("kasam_son_fiyatlar") || "{}"),
-            kasam_son_fiyat_zamani: localStorage.getItem("kasam_son_fiyat_zamani") || "",
-            kasam_son_grafik_kayit: localStorage.getItem("kasam_son_grafik_kayit") || "",
-            kasam_son_varlik_kayit: localStorage.getItem("kasam_son_varlik_kayit") || "",
-            kasam_tema: localStorage.getItem("kasam_tema") || "dark"
-        }
-    };
+            const yedek = {
+                tip: "kasam_tam_yedek",
+                versiyon: 2,
+                tarih: new Date().toISOString(),
+                veri: {
+                    kasam_portfoy:          JSON.parse(localStorage.getItem("kasam_portfoy") || "[]"),
+                    kasam_alarmlar:         JSON.parse(localStorage.getItem("kasam_alarmlar") || "[]"),
+                    kasam_hedefler:         JSON.parse(localStorage.getItem("kasam_hedefler") || "[]"),
+                    kasam_fiyat_gecmisi:    JSON.parse(localStorage.getItem("kasam_fiyat_gecmisi") || "[]"),
+                    kasam_varlik_gecmisi:   JSON.parse(localStorage.getItem("kasam_varlik_gecmisi") || "[]"),
+                    kasam_son_fiyatlar:     JSON.parse(localStorage.getItem("kasam_son_fiyatlar") || "{}"),
+                    kasam_son_fiyat_zamani: localStorage.getItem("kasam_son_fiyat_zamani") || "",
+                    kasam_son_grafik_kayit: localStorage.getItem("kasam_son_grafik_kayit") || "",
+                    kasam_son_varlik_kayit: localStorage.getItem("kasam_son_varlik_kayit") || "",
+                    kasam_tema:             localStorage.getItem("kasam_tema") || "dark"
+                }
+            };
 
-    const json = JSON.stringify(yedek, null, 2);
-    const blob = new Blob([json], { type: "application/json" });
-    const url = URL.createObjectURL(blob);
-    const a = document.createElement("a");
-    const simdi = new Date();
-    const dosyaAdi = `kasam_tam_yedek_${simdi.getFullYear()}-${(simdi.getMonth()+1).toString().padStart(2,'0')}-${simdi.getDate().toString().padStart(2,'0')}_${simdi.getHours().toString().padStart(2,'0')}${simdi.getMinutes().toString().padStart(2,'0')}.json`;
-    a.href = url;
-    a.download = dosyaAdi;
-    document.body.appendChild(a);
-    a.click();
-    document.body.removeChild(a);
-    URL.revokeObjectURL(url);
-    alert("✅ Yedek indirildi: " + dosyaAdi);
-}
-// Yedekleme durumunu göstermek için yardımcı fonksiyon
-        function gosteriBildirim(mesaj, tip = "bilgi") {
-            const bildirim = document.createElement("div");
-            bildirim.style.cssText = `
-                position: fixed;
-                top: 20px;
-                right: 20px;
-                padding: 15px 20px;
-                background: ${tip === "basarili" ? "#2ecc71" : tip === "hata" ? "#ff4d4d" : "#3498db"};
-                color: white;
-                border-radius: 8px;
-                box-shadow: 0 4px 12px rgba(0,0,0,0.3);
-                z-index: 10000;
-                font-weight: 500;
-                max-width: 300px;
-                word-wrap: break-word;
-            `;
-            bildirim.textContent = mesaj;
-            document.body.appendChild(bildirim);
-            
-            setTimeout(() => {
-                bildirim.style.opacity = "0";
-                bildirim.style.transition = "opacity 0.3s";
-                setTimeout(() => bildirim.remove(), 300);
-            }, 4000);
-        }
+            const json = JSON.stringify(yedek, null, 2);
+            const blob = new Blob([json], { type: "application/json" });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement("a");
+            const simdi = new Date();
+            const dosyaAdi = `kasam_tam_yedek_${simdi.getFullYear()}-${(simdi.getMonth()+1).toString().padStart(2,'0')}-${simdi.getDate().toString().padStart(2,'0')}_${simdi.getHours().toString().padStart(2,'0')}${simdi.getMinutes().toString().padStart(2,'0')}.json`;
+            a.href = url;
+            a.download = dosyaAdi;
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            URL.revokeObjectURL(url);
 
-        window.testFirestoreConnection = async function() {
-            console.log("🔍 Firestore bağlantısı test ediliyor...");
-            
-            try {
-                const testRef = db.collection("test_connection").doc("test");
-                await testRef.set({ test: true, timestamp: new Date() });
-                console.log("✅ Firestore YAZMA başarılı!");
-                
-                const doc = await testRef.get();
-                console.log("✅ Firestore OKUMA başarılı!");
-                
-                await testRef.delete();
-                console.log("✅ Firestore SİLME başarılı!");
-                
-                console.log("✅ Firestore tamamente çalışıyor!");
-                gosteriBildirim("✅ Firestore bağlantısı BAŞARILI!", "basarili");
-                return true;
-            } catch (e) {
-                console.error("❌ Firestore Hatası:", e);
-                console.error("Hata Kodu:", e.code);
-                console.error("Hata Mesajı:", e.message);
-                gosteriBildirim("❌ Firestore bağlantı HATASI: " + e.message, "hata");
-                return false;
-            }
-        };
+
         }
 
         async function tamYedekYukle(event) {
