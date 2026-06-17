@@ -38,6 +38,17 @@ jobs:
             npx cap add android
           fi
           npx cap sync android
+          - name: Kotlin stdlib çakışmasını düzelt
+        run: |
+          cat >> android/build.gradle << 'EOF'
+
+allprojects {
+    configurations.all {
+        exclude group: 'org.jetbrains.kotlin', module: 'kotlin-stdlib-jdk7'
+        exclude group: 'org.jetbrains.kotlin', module: 'kotlin-stdlib-jdk8'
+    }
+}
+EOF
 
       - name: Android SDK lisanslarını kabul et ve gerekli paketleri kur
         run: |
