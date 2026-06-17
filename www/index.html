@@ -3374,7 +3374,58 @@
             document.body.removeChild(a);
             URL.revokeObjectURL(url);
 
+// Yedekleme durumunu göstermek için yardımcı fonksiyon
+        function gosteriBildirim(mesaj, tip = "bilgi") {
+            const bildirim = document.createElement("div");
+            bildirim.style.cssText = `
+                position: fixed;
+                top: 20px;
+                right: 20px;
+                padding: 15px 20px;
+                background: ${tip === "basarili" ? "#2ecc71" : tip === "hata" ? "#ff4d4d" : "#3498db"};
+                color: white;
+                border-radius: 8px;
+                box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+                z-index: 10000;
+                font-weight: 500;
+                max-width: 300px;
+                word-wrap: break-word;
+            `;
+            bildirim.textContent = mesaj;
+            document.body.appendChild(bildirim);
+            
+            setTimeout(() => {
+                bildirim.style.opacity = "0";
+                bildirim.style.transition = "opacity 0.3s";
+                setTimeout(() => bildirim.remove(), 300);
+            }, 4000);
+        }
 
+        window.testFirestoreConnection = async function() {
+            console.log("🔍 Firestore bağlantısı test ediliyor...");
+            
+            try {
+                const testRef = db.collection("test_connection").doc("test");
+                await testRef.set({ test: true, timestamp: new Date() });
+                console.log("✅ Firestore YAZMA başarılı!");
+                
+                const doc = await testRef.get();
+                console.log("✅ Firestore OKUMA başarılı!");
+                
+                await testRef.delete();
+                console.log("✅ Firestore SİLME başarılı!");
+                
+                console.log("✅ Firestore tamamente çalışıyor!");
+                gosteriBildirim("✅ Firestore bağlantısı BAŞARILI!", "basarili");
+                return true;
+            } catch (e) {
+                console.error("❌ Firestore Hatası:", e);
+                console.error("Hata Kodu:", e.code);
+                console.error("Hata Mesajı:", e.message);
+                gosteriBildirim("❌ Firestore bağlantı HATASI: " + e.message, "hata");
+                return false;
+            }
+        };
         }
 
         async function tamYedekYukle(event) {
