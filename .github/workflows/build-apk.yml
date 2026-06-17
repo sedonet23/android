@@ -31,6 +31,12 @@ jobs:
 
       - name: NPM bağımlılıklarını yükle
         run: npm install
+     
+      - name: Install Capacitor Assets
+        run: npm install @capacitor/assets
+
+      - name: Generate Icons
+        run: npx capacitor-assets generate --android
 
       - name: Android projesini oluştur / senkronize et
         run: |
