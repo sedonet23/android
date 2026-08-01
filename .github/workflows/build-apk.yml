@@ -61,31 +61,6 @@ jobs:
           echo "    }" >> android/build.gradle
           echo "}" >> android/build.gradle
 
-      - name: Release imzalama anahtarını (keystore) geri yükle
-        run: |
-          echo "${{ secrets.KASAM_KEYSTORE_BASE64 }}" | base64 -d > android/app/kasam-release.keystore
-
-      - name: Release imzalama ayarını build.gradle'a ekle
-        run: |
-          cat >> android/app/build.gradle << 'EOF'
-
-          android {
-              signingConfigs {
-                  release {
-                      storeFile file("kasam-release.keystore")
-                      storePassword System.getenv("KASAM_KEYSTORE_PASSWORD")
-                      keyAlias System.getenv("KASAM_KEY_ALIAS")
-                      keyPassword System.getenv("KASAM_KEY_PASSWORD")
-                  }
-              }
-              buildTypes {
-                  release {
-                      signingConfig signingConfigs.release
-                  }
-              }
-          }
-          EOF
-
       - name: Android SDK lisanslarını kabul et ve gerekli paketleri kur
         run: |
           yes | sdkmanager --licenses > /dev/null 2>&1 || true
@@ -104,18 +79,14 @@ jobs:
       - name: gradlew çalıştırma izni ver
         run: chmod +x android/gradlew
 
-      - name: APK derle (imzalı release)
+      - name: APK derle
         working-directory: android
-        env:
-          KASAM_KEYSTORE_PASSWORD: ${{ secrets.KASAM_KEYSTORE_PASSWORD }}
-          KASAM_KEY_ALIAS: ${{ secrets.KASAM_KEY_ALIAS }}
-          KASAM_KEY_PASSWORD: ${{ secrets.KASAM_KEY_PASSWORD }}
-        run: ./gradlew clean assembleRelease --no-daemon
+        run: ./gradlew clean assembleDebug --no-daemon
 
       - name: APK'yı hazırla
         run: |
           mkdir -p output
-          cp android/app/build/outputs/apk/release/app-release.apk output/Kasam.apk
+          cp android/app/build/outputs/apk/debug/app-debug.apk output/Kasam.apk
 
       - name: APK'yı Actions çıktısı (artifact) olarak yükle
         uses: actions/upload-artifact@v4
@@ -128,5 +99,5 @@ jobs:
         with:
           tag_name: build-${{ github.run_number }}
           name: "Kasam - Derleme #${{ github.run_number }}"
-          body: "Otomatik derleme (imzalı release). Commit: ${{ github.sha }}"
+          body: "Otomatik derleme. Commit: ${{ github.sha }}"
           files: output/Kasam.apk
