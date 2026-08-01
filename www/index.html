@@ -147,7 +147,7 @@
         .logo-main { font-size: 22px; font-weight: bold; color: var(--accent-color); }
         .logo-sub { color: var(--text-muted); font-size: 13px; }
 
-        .nav-buttons { display: flex; gap: 6px; align-items: center; }
+        .nav-buttons { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; }
 
         .hamburger-btn {
             background-color: var(--card-bg);
@@ -586,7 +586,6 @@
             <span class="logo-main" style="font-size: 19px;">Kasam</span>
             <button class="side-menu-close" onclick="menuKapat()">✕</button>
         </div>
-        <button class="side-menu-item page-nav-btn" id="navDoviz" onclick="sayfaDegistir('doviz'); menuKapat();">💱 Döviz</button>
         <button class="side-menu-item page-nav-btn" id="navHedef" onclick="sayfaDegistir('hedef'); menuKapat();">🎯 Hedef</button>
         <button class="side-menu-item page-nav-btn" id="navAlarm" onclick="sayfaDegistir('alarm'); menuKapat();">📢 Alarm</button>
         <div class="side-menu-divider"></div>
@@ -605,6 +604,7 @@
         </div>
         <div class="nav-buttons" style="width: 100%;">
             <button class="btn btn-active page-nav-btn" id="navYatirim" onclick="sayfaDegistir('yatirim')">💎 Yatırım</button>
+            <button class="btn page-nav-btn" id="navDoviz" onclick="sayfaDegistir('doviz')">💱 Döviz</button>
             <button class="btn page-nav-btn" id="navButce" onclick="sayfaDegistir('butce')">📈 Grafik</button>
         </div>
     </div>
@@ -883,45 +883,24 @@
                     <span id="dovizUpdateTime" style="color: var(--accent-color);">Yükleniyor...</span>
                 </div>
 
-                <div class="price-list">
-
-                    <div class="price-row">
-                        <div class="price-row-icon">
-                            <svg width="38" height="38" viewBox="0 0 40 40"><circle cx="20" cy="20" r="18" fill="#2e7d32"/><circle cx="20" cy="20" r="14" fill="#43a047"/><text x="20" y="25" text-anchor="middle" font-size="12" font-weight="bold" fill="#fff">$</text></svg>
-                        </div>
-                        <div class="price-row-name">Dolar</div>
-                        <div class="price-row-cols">
-                            <div class="price-col-item"><div class="price-col-label">Alış</div><div class="price-col-buy" id="p-usda">₺0</div></div>
-                            <div class="price-col-item"><div class="price-col-label">Satış</div><div class="price-col-sell" id="p-usds">₺0</div></div>
-                        </div>
-                    </div>
-
-                    <div class="price-row">
-                        <div class="price-row-icon">
-                            <svg width="38" height="38" viewBox="0 0 40 40"><circle cx="20" cy="20" r="18" fill="#1565c0"/><circle cx="20" cy="20" r="14" fill="#1e88e5"/><text x="20" y="25" text-anchor="middle" font-size="12" font-weight="bold" fill="#fff">€</text></svg>
-                        </div>
-                        <div class="price-row-name">Euro</div>
-                        <div class="price-row-cols">
-                            <div class="price-col-item"><div class="price-col-label">Alış</div><div class="price-col-buy" id="p-eura">₺0</div></div>
-                            <div class="price-col-item"><div class="price-col-label">Satış</div><div class="price-col-sell" id="p-eurs">₺0</div></div>
-                        </div>
-                    </div>
-
-                    <div class="price-row">
-                        <div class="price-row-icon">
-                            <svg width="38" height="38" viewBox="0 0 40 40"><circle cx="20" cy="20" r="18" fill="#6a1b9a"/><circle cx="20" cy="20" r="14" fill="#8e24aa"/><text x="20" y="25" text-anchor="middle" font-size="12" font-weight="bold" fill="#fff">£</text></svg>
-                        </div>
-                        <div class="price-row-name">Sterlin</div>
-                        <div class="price-row-cols">
-                            <div class="price-col-item"><div class="price-col-label">Alış</div><div class="price-col-buy" id="p-gbpa">₺0</div></div>
-                            <div class="price-col-item"><div class="price-col-label">Satış</div><div class="price-col-sell" id="p-gbps">₺0</div></div>
-                        </div>
-                    </div>
-
+                <div class="price-list" id="dovizListesiKapsayici">
+                    <div style="padding: 14px 4px; color: var(--text-muted); font-size: 13px;">Yükleniyor...</div>
                 </div>
             </div>
+
+            <div class="prices-container" style="margin-top: 14px;">
+                <div class="prices-header">
+                    <div style="display: flex; align-items: center;">
+                        <span>📉 Piyasalar</span>
+                    </div>
+                </div>
+                <div class="price-list" id="piyasaListesiKapsayici">
+                    <div style="padding: 14px 4px; color: var(--text-muted); font-size: 13px;">Yükleniyor...</div>
+                </div>
+            </div>
+
             <div style="font-size: 12px; color: var(--text-muted); margin-top: 10px; padding: 0 2px;">
-                Kurlar bilgilendirme amaçlıdır, bankanızın kuru farklı olabilir.
+                Kurlar ve piyasa verileri bilgilendirme amaçlıdır, bankanızın/aracı kurumunuzun fiyatı farklı olabilir.
             </div>
         </div>
 
@@ -1239,7 +1218,12 @@
             try { const p = JSON.parse(localStorage.getItem("kasam_portfoy")); if (Array.isArray(p)) yatirimlarListesi = p; } catch(e) {}
             try { const p = JSON.parse(localStorage.getItem("kasam_alarmlar")); if (Array.isArray(p)) alarmListesi = p; } catch(e) {}
             try { const p = JSON.parse(localStorage.getItem("kasam_hedefler")); if (Array.isArray(p)) hedefListesi = p; } catch(e) {}
-            try { const p = JSON.parse(localStorage.getItem("kasam_son_doviz")); if (p && p.usds > 0) canliDoviz = p; } catch(e) {}
+            try { const p = JSON.parse(localStorage.getItem("kasam_doviz_listesi")); if (Array.isArray(p) && p.length > 0) dovizListesi = p; } catch(e) {}
+            try {
+                piyasaListesi.bist100 = parseFloat(localStorage.getItem("kasam_piyasa_bist100"));
+                piyasaListesi.petrol  = parseFloat(localStorage.getItem("kasam_piyasa_petrol"));
+                piyasaListesi.ons     = parseFloat(localStorage.getItem("kasam_piyasa_ons"));
+            } catch(e) {}
 
             fiyatlariEkranaYaz();
             listeyiEkranaBas();
@@ -1519,22 +1503,106 @@
         }
 
         // DÖVİZ
-        let canliDoviz = {
-            usds: 0, usda: 0, eurs: 0, eura: 0, gbps: 0, gbpa: 0
-        };
+        // Truncgil API'de denenecek anahtar adayları: hem güncel (kod) hem eski (Türkçe isim) biçim
+        const DOVIZ_TANIMLAR = [
+            { kodlar: ['USD', 'ABD DOLARI'],            ad: 'Dolar',               sembol: '$',   renk: '#2e7d32' },
+            { kodlar: ['EUR', 'EURO'],                  ad: 'Euro',                sembol: '€',   renk: '#1565c0' },
+            { kodlar: ['GBP', 'İNGİLİZ STERLİNİ'],      ad: 'Sterlin',             sembol: '£',   renk: '#6a1b9a' },
+            { kodlar: ['CHF', 'İSVİÇRE FRANGI'],        ad: 'İsviçre Frangı',      sembol: 'Fr',  renk: '#c62828' },
+            { kodlar: ['CAD', 'KANADA DOLARI'],         ad: 'Kanada Doları',       sembol: '$',   renk: '#00838f' },
+            { kodlar: ['AUD', 'AVUSTRALYA DOLARI'],     ad: 'Avustralya Doları',   sembol: '$',   renk: '#00695c' },
+            { kodlar: ['JPY', 'JAPON YENİ'],            ad: 'Japon Yeni',          sembol: '¥',   renk: '#ad1457' },
+            { kodlar: ['SEK', 'İSVEÇ KRONU'],           ad: 'İsveç Kronu',         sembol: 'kr',  renk: '#4527a0' },
+            { kodlar: ['NOK', 'NORVEÇ KRONU'],          ad: 'Norveç Kronu',        sembol: 'kr',  renk: '#283593' },
+            { kodlar: ['DKK', 'DANİMARKA KRONU'],       ad: 'Danimarka Kronu',     sembol: 'kr',  renk: '#0277bd' },
+            { kodlar: ['SAR', 'SUUDİ ARABİSTAN RİYALİ'],ad: 'S. Arabistan Riyali', sembol: '﷼',   renk: '#2e7d32' },
+            { kodlar: ['KWD', 'KUVEYT DİNARI'],         ad: 'Kuveyt Dinarı',       sembol: 'KD',  renk: '#558b2f' },
+            { kodlar: ['RUB', 'RUS RUBLESİ'],           ad: 'Rus Rublesi',         sembol: '₽',   renk: '#37474f' },
+            { kodlar: ['CNY', 'ÇİN YUANI'],             ad: 'Çin Yuanı',           sembol: '¥',   renk: '#b71c1c' },
+            { kodlar: ['BGN', 'BULGAR LEVASI'],         ad: 'Bulgar Levası',       sembol: 'лв',  renk: '#33691e' },
+            { kodlar: ['RON', 'RUMEN LEYİ'],            ad: 'Rumen Leyi',          sembol: 'lei', renk: '#4527a0' },
+            { kodlar: ['QAR', 'KATAR RİYALİ'],          ad: 'Katar Riyali',        sembol: '﷼',   renk: '#6a1b9a' },
+            { kodlar: ['AZN'],                          ad: 'Azerbaycan Manatı',   sembol: '₼',   renk: '#00695c' },
+            { kodlar: ['PKR', 'PAKİSTAN RUPİSİ'],       ad: 'Pakistan Rupisi',     sembol: '₨',   renk: '#558b2f' }
+        ];
+
+        let dovizListesi = [];   // [{ ad, sembol, renk, alis, satis }]
+        let piyasaListesi = { bist100: null, petrol: null, ons: null };
+
+        function dovizSayi(deger) {
+            if (deger === undefined || deger === null || deger === '') return null;
+            const s = String(deger).trim().replace(/\./g, '').replace(',', '.');
+            const n = parseFloat(s);
+            return isNaN(n) ? null : n;
+        }
 
         function dovizFiyatlariniEkranaYaz() {
-            const eslesme = [
-                ['p-usda', 'usda'], ['p-usds', 'usds'],
-                ['p-eura', 'eura'], ['p-eurs', 'eurs'],
-                ['p-gbpa', 'gbpa'], ['p-gbps', 'gbps']
+            const kapsayici = document.getElementById('dovizListesiKapsayici');
+            if (kapsayici) {
+                if (!dovizListesi || dovizListesi.length === 0) {
+                    kapsayici.innerHTML = '<div style="padding: 14px 4px; color: var(--text-muted); font-size: 13px;">Döviz verisi yok, güncellemeyi deneyin.</div>';
+                } else {
+                    kapsayici.innerHTML = dovizListesi.map(d => `
+                        <div class="price-row" style="cursor: default;">
+                            <div class="price-row-icon">
+                                <svg width="38" height="38" viewBox="0 0 40 40"><circle cx="20" cy="20" r="18" fill="${d.renk}"/><circle cx="20" cy="20" r="14" fill="${d.renk}cc"/><text x="20" y="25" text-anchor="middle" font-size="11" font-weight="bold" fill="#fff">${d.sembol}</text></svg>
+                            </div>
+                            <div class="price-row-name">${d.ad}</div>
+                            <div class="price-row-cols">
+                                <div class="price-col-item"><div class="price-col-label">Alış</div><div class="price-col-buy">₺${d.alis === null ? '—' : d.alis.toLocaleString('tr-TR', {minimumFractionDigits:2, maximumFractionDigits:2})}</div></div>
+                                <div class="price-col-item"><div class="price-col-label">Satış</div><div class="price-col-sell">₺${d.satis === null ? '—' : d.satis.toLocaleString('tr-TR', {minimumFractionDigits:2, maximumFractionDigits:2})}</div></div>
+                            </div>
+                        </div>
+                    `).join('');
+                }
+            }
+
+            const piyasaKapsayici = document.getElementById('piyasaListesiKapsayici');
+            if (piyasaKapsayici) {
+                const satirlar = [
+                    { ad: 'BIST 100', sembol: 'B', renk: '#c62828', deger: piyasaListesi.bist100, birim: '', ondalik: 2 },
+                    { ad: 'Petrol (Brent)', sembol: '🛢️', renk: '#37474f', deger: piyasaListesi.petrol, birim: '$', ondalik: 2 },
+                    { ad: 'Ons Altın', sembol: 'Au', renk: '#e8920f', deger: piyasaListesi.ons, birim: '$', ondalik: 2 }
+                ];
+                piyasaKapsayici.innerHTML = satirlar.map(s => `
+                    <div class="price-row" style="cursor: default;">
+                        <div class="price-row-icon">
+                            <svg width="38" height="38" viewBox="0 0 40 40"><circle cx="20" cy="20" r="18" fill="${s.renk}"/><circle cx="20" cy="20" r="14" fill="${s.renk}cc"/><text x="20" y="24" text-anchor="middle" font-size="10" font-weight="bold" fill="#fff">${s.sembol}</text></svg>
+                        </div>
+                        <div class="price-row-name">${s.ad}</div>
+                        <div class="price-row-cols" style="justify-content: flex-end;">
+                            <div class="price-col-item"><div class="price-col-label">Fiyat</div><div class="price-col-sell">${!isFinite(s.deger) ? '—' : s.birim + s.deger.toLocaleString('tr-TR', {minimumFractionDigits: s.ondalik, maximumFractionDigits: s.ondalik})}</div></div>
+                        </div>
+                    </div>
+                `).join('');
+            }
+        }
+
+        async function piyasaVerileriniYukle() {
+            const gorevler = [
+                { anahtar: 'bist100', sembol: 'XU100.IS' },
+                { anahtar: 'petrol',  sembol: 'BZ=F' },
+                { anahtar: 'ons',     sembol: 'GC=F' }
             ];
-            eslesme.forEach(([elId, key]) => {
-                const el = document.getElementById(elId);
-                if (!el) return;
-                const deger = canliDoviz[key] || 0;
-                el.innerText = "₺" + deger.toLocaleString('tr-TR', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
-            });
+            await Promise.all(gorevler.map(async (g) => {
+                try {
+                    const r = await fetch(`https://query1.finance.yahoo.com/v8/finance/chart/${g.sembol}`);
+                    if (!r.ok) throw new Error('Piyasa API hatası: ' + r.status);
+                    const j = await r.json();
+                    const fiyat = j && j.chart && j.chart.result && j.chart.result[0] && j.chart.result[0].meta
+                        ? j.chart.result[0].meta.regularMarketPrice : null;
+                    if (typeof fiyat === 'number') {
+                        piyasaListesi[g.anahtar] = fiyat;
+                        localStorage.setItem('kasam_piyasa_' + g.anahtar, String(fiyat));
+                    } else {
+                        throw new Error('Geçersiz piyasa verisi: ' + g.anahtar);
+                    }
+                } catch (e) {
+                    console.warn('Piyasa verisi alınamadı (' + g.anahtar + '):', e);
+                    const yerel = localStorage.getItem('kasam_piyasa_' + g.anahtar);
+                    if (yerel !== null) piyasaListesi[g.anahtar] = parseFloat(yerel);
+                }
+            }));
         }
 
         async function dovizFiyatlariniYukle() {
@@ -1543,27 +1611,27 @@
 
             let basarili = false;
 
-            const sayi = (deger) => {
-                if (!deger) return 0;
-                return parseFloat(String(deger).replace(",", "."));
-            };
-
             try {
                 const response = await fetch("https://finans.truncgil.com/v4/today.json");
                 if (!response.ok) throw new Error(`API hatası: ${response.status}`);
                 const data = await response.json();
 
-                canliDoviz = {
-                    usds: sayi(data.USD && (data.USD.Satış ?? data.USD.Sell)),
-                    usda: sayi(data.USD && (data.USD.Alış ?? data.USD.Buying)),
-                    eurs: sayi(data.EUR && (data.EUR.Satış ?? data.EUR.Sell)),
-                    eura: sayi(data.EUR && (data.EUR.Alış ?? data.EUR.Buying)),
-                    gbps: sayi(data.GBP && (data.GBP.Satış ?? data.GBP.Sell)),
-                    gbpa: sayi(data.GBP && (data.GBP.Alış ?? data.GBP.Buying))
-                };
+                const yeniListe = [];
+                DOVIZ_TANIMLAR.forEach(tanim => {
+                    let kayit = null;
+                    for (const k of tanim.kodlar) {
+                        if (data[k]) { kayit = data[k]; break; }
+                    }
+                    if (!kayit) return;
+                    const alis = dovizSayi(kayit.Alış ?? kayit.Buying);
+                    const satis = dovizSayi(kayit.Satış ?? kayit.Selling);
+                    if (alis === null && satis === null) return;
+                    yeniListe.push({ ad: tanim.ad, sembol: tanim.sembol, renk: tanim.renk, alis, satis });
+                });
 
-                if (canliDoviz.usds > 0) {
-                    localStorage.setItem("kasam_son_doviz", JSON.stringify(canliDoviz));
+                if (yeniListe.length > 0) {
+                    dovizListesi = yeniListe;
+                    localStorage.setItem("kasam_doviz_listesi", JSON.stringify(dovizListesi));
                     localStorage.setItem("kasam_son_doviz_zamani", new Date().toISOString());
                     basarili = true;
                 } else {
@@ -1571,11 +1639,14 @@
                 }
             } catch (error) {
                 console.error("Döviz güncelleme hatası:", error);
-                const yerelDoviz = localStorage.getItem("kasam_son_doviz");
-                if (yerelDoviz) {
-                    try { canliDoviz = JSON.parse(yerelDoviz); } catch (e) {}
+                const yerel = localStorage.getItem("kasam_doviz_listesi");
+                if (yerel) {
+                    try { dovizListesi = JSON.parse(yerel); } catch (e) {}
                 }
             }
+
+            // BIST100 / Petrol / Ons — döviz kaynağından bağımsız, ayrı bir kaynaktan gelir
+            await piyasaVerileriniYukle();
 
             dovizFiyatlariniEkranaYaz();
             if (refreshBtn) refreshBtn.innerText = "🔄 Güncelle";
