@@ -188,7 +188,8 @@ jobs:
         with:
           name: Kasam-apk
           path: output/Kasam.apk
-
+          overwrite: true 
+   
       - name: İndirilebilir sürüm (Release) oluştur
         uses: softprops/action-gh-release@v2
         with:
