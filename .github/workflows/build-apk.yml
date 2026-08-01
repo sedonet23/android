@@ -61,6 +61,101 @@ jobs:
           echo "    }" >> android/build.gradle
           echo "}" >> android/build.gradle
 
+      - name: Release imzalama anahtarını (keystore) geri yükle
+        run: |
+          echo "${{ secrets.KASAM_KEYSTORE_BASE64 }}" | base64 -d > android/app/kasam-release.keystore
+
+      - name: Release imzalama ayarını build.gradle'a ekle
+        run: |
+          cat >> android/app/build.gradle << 'EOF'
+
+          android {
+              signingConfigs {
+                  release {
+                      storeFile file("kasam-release.keystore")
+                      storePassword System.getenv("KASAM_KEYSTORE_PASSWORD")
+                      keyAlias System.getenv("KASAM_KEY_ALIAS")
+                      keyPassword System.getenv("KASAM_KEY_PASSWORD")
+                  }
+              }
+              buildTypes {
+                  release {
+                      signingConfig signingConfigs.release
+                  }
+              }
+          }
+          EOF
+
+      - name: Android SDK lisanslarını kabul et ve gerekli paketleri kur
+        run: |
+          yes | sdkmanager --licenses > /dev/null 2>&1 || true
+          sdkmanager "platform-tools" || true
+          COMPILE_SDK=$(grep -oE "compileSdkVersion *= *[0-9]+" android/variables.gradle | grep -oE "[0-9]+" || true)
+          if [ -n "$COMPILE_SDK" ]; then
+            sdkmanager "platforms;android-$COMPILE_SDK" || true
+            echo "compileSdk tespit edildi: $COMPILE_SDK"
+          else
+            echo "compileSdk otomatik tespit edilemedi, Gradle derleme sırasında gerekeni kendisi indirecek"
+          fi
+
+      - name: local.properties oluştur
+        run: echo "sdk.dir=$ANDROID_HOME" > android/local.properties
+
+      - name: gradlew çalıştırma izni ver
+        run: chmod +x android/gradlew
+
+      - name: APK derle (imzalı release)
+        working-directory: android
+        env:
+          KASAM_KEYSTORE_PASSWORD: ${{ secrets.KASAM_KEYSTORE_PASSWORD }}
+          KASAM_KEY_ALIAS: ${{ secrets.KASAM_KEY_ALIAS }}
+          KASAM_KEY_PASSWORD: ${{ secrets.KASAM_KEY_PASSWORD }}
+        run: ./gradlew clean assembleRelease --no-daemon
+
+      - name: APK'yı hazırla
+        run: |
+          mkdir -p output
+          cp android/app/build/outputs/apk/release/app-release.apk output/Kasam.apk
+
+      - name: APK'yı Actions çıktısı (artifact) olarak yükle
+        uses: actions/upload-artifact@v4
+        with:
+          name: Kasam-apk
+          path: output/Kasam.apk
+
+      - name: İndirilebilir sürüm (Release) oluştur
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: build-${{ github.run_number }}
+          name: "Kasam - Derleme #${{ github.run_number }}"
+          body: "Otomatik derleme (imzalı release). Commit: ${{ github.sha }}"
+          files: output/Kasam.apk
+      - name: Generate Icons
+        run: npx capacitor-assets generate --android
+
+      - name: Android projesini oluştur / senkronize et
+        run: |
+          if [ ! -d "android" ]; then
+            npx cap add android
+          fi
+          npm install @capacitor/assets
+          
+          # TAM BURAYA BU YENİ SATIRI EKLEYİN (Eski logoları kökten siler):
+          rm -rf android/app/src/main/res/mipmap*
+          
+          npx capacitor-assets generate --android
+          npx cap sync android
+
+      - name: Kotlin stdlib çakışmasını düzelt
+        run: |
+          echo "" >> android/build.gradle
+          echo "allprojects {" >> android/build.gradle
+          echo "    configurations.all {" >> android/build.gradle
+          echo "        exclude group: 'org.jetbrains.kotlin', module: 'kotlin-stdlib-jdk7'" >> android/build.gradle
+          echo "        exclude group: 'org.jetbrains.kotlin', module: 'kotlin-stdlib-jdk8'" >> android/build.gradle
+          echo "    }" >> android/build.gradle
+          echo "}" >> android/build.gradle
+
       - name: Android SDK lisanslarını kabul et ve gerekli paketleri kur
         run: |
           yes | sdkmanager --licenses > /dev/null 2>&1 || true
