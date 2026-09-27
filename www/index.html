@@ -752,11 +752,23 @@
                         <div class="price-row-icon">
                             <svg width="38" height="38" viewBox="0 0 40 40"><circle cx="20" cy="20" r="18" fill="#F5A623"/><circle cx="20" cy="20" r="14" fill="#E8920F"/><circle cx="20" cy="20" r="9" fill="#F5A623"/><text x="20" y="24" text-anchor="middle" font-size="9" font-weight="bold" fill="#7a4a00">24A</text></svg>
                         </div>
-                        <div class="price-row-name">24A Gram</div>
+                        <div class="price-row-name">24A Has</div>
                         <div class="price-row-cols">
                             <div class="price-col-item"><div class="price-col-label">Alış</div><div class="price-col-buy" id="p-gram24a">₺0</div></div>
                             <div class="price-col-item"><div class="price-col-label">Satış</div><div class="price-col-sell" id="p-gram24s">₺0</div></div>
                             <div class="price-col-item"><div class="price-col-label">Değişim</div><div id="ch-gram24" class="price-change sabit">—</div></div>
+                        </div>
+                    </div>
+
+                    <div class="price-row" onclick="altinDetayAc('gram24_1g')">
+                        <div class="price-row-icon">
+                            <svg width="38" height="38" viewBox="0 0 40 40"><circle cx="20" cy="20" r="18" fill="#F5A623"/><circle cx="20" cy="20" r="14" fill="#E8920F"/><circle cx="20" cy="20" r="9" fill="#F5A623"/><text x="20" y="24" text-anchor="middle" font-size="8" font-weight="bold" fill="#7a4a00">1G</text></svg>
+                        </div>
+                        <div class="price-row-name">24A Gr</div>
+                        <div class="price-row-cols">
+                            <div class="price-col-item"><div class="price-col-label">Alış</div><div class="price-col-buy" id="p-gram24_1g_a">₺0</div></div>
+                            <div class="price-col-item"><div class="price-col-label">Satış</div><div class="price-col-sell" id="p-gram24_1g_s">₺0</div></div>
+                            <div class="price-col-item"><div class="price-col-label">Değişim</div><div id="ch-gram24_1g" class="price-change sabit">—</div></div>
                         </div>
                     </div>
 
@@ -851,7 +863,7 @@
                     <button class="filtre-btn aktif" onclick="filtreAyarla('hepsi', this)">Tümü</button>
                     <button class="filtre-btn" onclick="filtreAyarla('alis', this)">📥 Alışlar</button>
                     <button class="filtre-btn" onclick="filtreAyarla('satis', this)">📤 Satışlar</button>
-                    <button class="filtre-btn" onclick="filtreAyarla('gram24', this)">24A Gram</button>
+                    <button class="filtre-btn" onclick="filtreAyarla('gram24', this)">24A Has</button>
                     <button class="filtre-btn" onclick="filtreAyarla('gram22', this)">22A Bilezik</button>
                     <button class="filtre-btn" onclick="filtreAyarla('ceyrek', this)">Çeyrek</button>
                     <button class="filtre-btn" onclick="filtreAyarla('yarim', this)">Yarım</button>
@@ -878,7 +890,8 @@
                         <button class="btn btn-active" onclick="fiyatGecmisineKaydet(true)" style="padding: 5px 12px; font-size: 13px;">💾 Şimdi Kaydet</button>
                     </div>
                     <div class="filtre-row" id="grafikTurRow">
-                        <button class="filtre-btn aktif" onclick="grafikTuruSec('gram24', this)">24A Gram</button>
+                        <button class="filtre-btn aktif" onclick="grafikTuruSec('gram24', this)">24A Has</button>
+                        <button class="filtre-btn" onclick="grafikTuruSec('gram24_1g', this)">24A Gr</button>
                         <button class="filtre-btn" onclick="grafikTuruSec('gram22', this)">22A Bilezik</button>
                         <button class="filtre-btn" onclick="grafikTuruSec('ceyrek', this)">Çeyrek</button>
                         <button class="filtre-btn" onclick="grafikTuruSec('yarim', this)">Yarım</button>
@@ -916,7 +929,7 @@
                     </div>
                 </div>
                 <div class="chart-wrapper" id="fiyatGrafikWrapper" style="position:relative;">
-                    <div class="chart-title" id="fiyatGrafikBaslik">📊 24A Gram Altın - Alış/Satış</div>
+                    <div class="chart-title" id="fiyatGrafikBaslik">📊 24A Has - Alış/Satış</div>
                     <canvas id="fiyatGrafik" style="width:100%; height:220px; touch-action:none;"></canvas>
                     <div id="fiyatTooltip" style="display:none; position:absolute; pointer-events:none; background:var(--card-bg); border:1px solid var(--border); border-radius:8px; padding:6px 10px; font-size:12px; box-shadow:0 2px 8px rgba(0,0,0,0.25); white-space:nowrap; z-index:10;"></div>
                 </div>
@@ -1083,8 +1096,8 @@
 
         <label style="font-size: 12px; color: var(--text-muted);">Altın Türü:</label>
         <select id="alTur">
-            <option value="gram24s">24A Gram Altın — Satış</option>
-            <option value="gram24a">24A Gram Altın — Alış</option>
+            <option value="gram24s">24A Has — Satış</option>
+            <option value="gram24a">24A Has — Alış</option>
             <option value="gram22s">22 Ayar Bilezik — Satış</option>
             <option value="gram22a">22 Ayar Bilezik — Alış</option>
             <option value="ceyreks">Çeyrek Altın — Satış</option>
@@ -1124,7 +1137,7 @@
         <label style="font-size: 12px; color: var(--text-muted);">Hedef Türü:</label>
         <select id="hTur">
             <option value="tlDeger">₺ Değer (TL)</option>
-            <option value="gram24">24A Gram Altın (Gram)</option>
+            <option value="gram24">24A Has (Gram)</option>
             <option value="gram22">22 Ayar Bilezik (Gram)</option>
             <option value="ceyrek">Çeyrek Altın (Adet)</option>
             <option value="yarim">Yarım Altın (Adet)</option>
@@ -1200,7 +1213,7 @@
         </select>
 
         <label style="font-size: 12px; color: var(--text-muted);">Altın Türü:</label>
-        <select id="mType" onchange="turDegisti()">            <option value="gram24">24A Gram Altın</option>
+        <select id="mType" onchange="turDegisti()">            <option value="gram24">24A Has</option>
             <option value="gram22">22 Ayar Bilezik</option>
             <option value="ceyrek">Çeyrek Altın</option>
             <option value="yarim">Yarım Altın</option>
@@ -1236,7 +1249,7 @@
         <h3 style="margin-top: 0; font-size: 16px; color: var(--accent-color);">⚙️ Fiyatları Ayarla</h3>
         <p style="font-size: 11px; color: var(--text-muted); margin-bottom: 12px;">Satış ve alış fiyatlarını ayrı ayrı girebilirsiniz.</p>
 
-        <div style="font-size: 12px; font-weight: bold; color: var(--text-muted); margin-bottom: 6px;">📌 24A Gram Altın</div>
+        <div style="font-size: 12px; font-weight: bold; color: var(--text-muted); margin-bottom: 6px;">📌 24A Has</div>
         <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 8px;">
             <div><label style="font-size: 11px; color: var(--text-muted);">Satış (TL)</label><input type="number" id="cfg-g24s"></div>
             <div><label style="font-size: 11px; color: var(--text-muted);">Alış (TL)</label><input type="number" id="cfg-g24a"></div>
@@ -1303,7 +1316,7 @@
         const VERI_JSON_URL = "https://raw.githubusercontent.com/sedonet23/kasa/main/veri/kasam-veri.json";
 
         let canliFiyatlar = {
-            gram24s: 3120, gram24a: 3105, gram22s: 2860, gram22a: 2840,
+            gram24s: 3120, gram24a: 3105, gram24_1g_s: 0, gram24_1g_a: 0, gram22s: 2860, gram22a: 2840,
             ceyreks: 5120, ceyreka: 5040, yarims: 10240, yarima: 10080,
             atas: 21100, ataa: 20850
         };
@@ -1650,6 +1663,7 @@
 
         const DEGISIM_TUR_MAP = {
             'ch-gram24': 'gram24s',
+            'ch-gram24_1g': 'gram24_1g_s',
             'ch-gram22': 'gram22s',
             'ch-ceyrek': 'ceyreks',
             'ch-yarim':  'yarims',
@@ -1692,6 +1706,7 @@
         function fiyatlariEkranaYaz() {
             const tums = [
                 ['p-gram24s', 'gram24s'], ['p-gram24a', 'gram24a'],
+                ['p-gram24_1g_s', 'gram24_1g_s'], ['p-gram24_1g_a', 'gram24_1g_a'],
                 ['p-gram22s', 'gram22s'], ['p-gram22a', 'gram22a'],
                 ['p-ceyreks', 'ceyreks'], ['p-ceyreka', 'ceyreka'],
                 ['p-yarims',  'yarims'],  ['p-yarima',  'yarima'],
@@ -1810,6 +1825,7 @@
             const altiniIsle = (data) => {
                 const f = {
                     gram24s: sayi(data.gram24s), gram24a: sayi(data.gram24a),
+                    gram24_1g_s: sayi(data.gram24_1g_s), gram24_1g_a: sayi(data.gram24_1g_a),
                     gram22s: sayi(data.gram22s), gram22a: sayi(data.gram22a),
                     ceyreks: sayi(data.ceyreks), ceyreka: sayi(data.ceyreka),
                     yarims: sayi(data.yarims),   yarima: sayi(data.yarima),
@@ -1986,21 +2002,30 @@
             let basarili = false;
             let kaynak = '';
 
-            const veriyiIsle = (data) => {
+            const veriyiIsle = (data, sadeceEksikleri = false) => {
                 let herhangiBirSey = false;
+
+                // Döviz verisini yalnızca gerçekten geldiyse güncelle.
                 if (Array.isArray(data.dovizler) && data.dovizler.length > 0) {
                     dovizListesi = data.dovizler;
                     localStorage.setItem('kasam_doviz_listesi', JSON.stringify(dovizListesi));
                     localStorage.setItem('kasam_son_doviz_zamani', new Date().toISOString());
                     herhangiBirSey = true;
                 }
+
+                // Piyasa verilerini alan alan işle. Worker bazı alanları döndürmese bile
+                // diğer gelen veriler kaybolmasın.
                 ['bist100', 'petrol', 'ons'].forEach(anahtar => {
-                    if (typeof data[anahtar] === 'number') {
-                        piyasaListesi[anahtar] = data[anahtar];
-                        localStorage.setItem('kasam_piyasa_' + anahtar, String(data[anahtar]));
+                    if (typeof data[anahtar] === 'number' && isFinite(data[anahtar])) {
+                        if (!sadeceEksikleri || piyasaListesi[anahtar] === null || !isFinite(piyasaListesi[anahtar])) {
+                            piyasaListesi[anahtar] = data[anahtar];
+                            localStorage.setItem('kasam_piyasa_' + anahtar, String(data[anahtar]));
+                        }
+                        herhangiBirSey = true;
                     }
                 });
-                if (!herhangiBirSey) throw new Error("Geçersiz döviz verisi");
+
+                if (!herhangiBirSey) throw new Error("Geçersiz döviz/piyasa verisi");
             };
 
             // 1. KADEME: Cloudflare Worker (birincil, en güncel kaynak) — altından
@@ -2009,6 +2034,26 @@
                 const response = await fetchYenidenDene("https://kasam-piyasa.sedonet23.workers.dev/");
                 const data = await response.json();
                 veriyiIsle(data);
+
+                // Worker dövizleri verse bile piyasa alanlarından biri eksik olabilir.
+                // Eksik BIST/Brent/Ons değerlerini statik yedekten tamamla.
+                const piyasaEksik =
+                    piyasaListesi.bist100 === null || !isFinite(piyasaListesi.bist100) ||
+                    piyasaListesi.petrol  === null || !isFinite(piyasaListesi.petrol) ||
+                    piyasaListesi.ons     === null || !isFinite(piyasaListesi.ons);
+
+                if (piyasaEksik) {
+                    try {
+                        const yedekResponse = await fetch(VERI_JSON_URL + "?t=" + Date.now());
+                        if (yedekResponse.ok) {
+                            const yedekData = await yedekResponse.json();
+                            veriyiIsle(yedekData, true);
+                        }
+                    } catch (yedekHata) {
+                        console.warn("Eksik piyasa verileri yedekten tamamlanamadı:", yedekHata);
+                    }
+                }
+
                 basarili = true;
                 kaynak = 'worker';
             } catch (error) {
@@ -2155,7 +2200,7 @@
 
         // YARDIMCI: Tur bilgisi ve net poz1syon hesaplama (Varlik Ozeti ve ozet kartlar icin paylasilir)
         const TUR_BILGI = {
-            gram24:  { isim: "24A Gram Altın", birim: "Gram" },
+            gram24:  { isim: "24A Has", birim: "Gram" },
             gram22:  { isim: "22 Ayar Bilezik", birim: "Gram" },
             ceyrek:  { isim: "Çeyrek Altın",    birim: "Adet" },
             yarim:   { isim: "Yarım Altın",     birim: "Adet" },
@@ -2187,8 +2232,12 @@
         }
 
         const TUR_ALIS_FIYAT_KEY = { gram24: 'gram24a', gram22: 'gram22a', ceyrek: 'ceyreka', yarim: 'yarima', ata: 'ataa' };
+        const TUR_SATIS_FIYAT_KEY = { gram24: 'gram24s', gram22: 'gram22s', ceyrek: 'ceyreks', yarim: 'yarims', ata: 'atas' };
         function turGuncelAlisFiyati(t) {
             return TUR_ALIS_FIYAT_KEY[t] ? canliFiyatlar[TUR_ALIS_FIYAT_KEY[t]] || 0 : 0;
+        }
+        function turGuncelSatisFiyati(t) {
+            return TUR_SATIS_FIYAT_KEY[t] ? canliFiyatlar[TUR_SATIS_FIYAT_KEY[t]] || 0 : 0;
         }
 
         // PORTFOY EKRANA BAS
@@ -2224,7 +2273,7 @@
                 let guncelAlisFiyati = 0;
                 let guncelSatisFiyati = 0;
 
-                if (item.type === "gram24") { guncelSatisFiyati = canliFiyatlar.gram24s; guncelAlisFiyati = canliFiyatlar.gram24a; isim = "24A Gram Altın"; }
+                if (item.type === "gram24") { guncelSatisFiyati = canliFiyatlar.gram24s; guncelAlisFiyati = canliFiyatlar.gram24a; isim = "24A Has"; }
                 else if (item.type === "gram22") { guncelSatisFiyati = canliFiyatlar.gram22s; guncelAlisFiyati = canliFiyatlar.gram22a; isim = "22 Ayar Bilezik"; }
                 else if (item.type === "ceyrek") { guncelSatisFiyati = canliFiyatlar.ceyreks; guncelAlisFiyati = canliFiyatlar.ceyreka; isim = "Çeyrek Altın"; }
                 else if (item.type === "yarim")  { guncelSatisFiyati = canliFiyatlar.yarims;  guncelAlisFiyati = canliFiyatlar.yarima;  isim = "Yarım Altın"; }
@@ -2276,18 +2325,31 @@
             // ÜST KARTLAR: net poz1syona gore hesapla (alis - satis sonrasi kalan miktarlar)
             const ozet = netPozisyonlariHesapla();
             let tNetMaliyet = 0;
-            let tNetDeger = 0;
+            let tNetAlisDeger = 0;
+            let tNetSatisDeger = 0;
             Object.keys(TUR_BILGI).forEach(t => {
                 const net = ozet[t].net;
-                if (net <= 0) return; // elde hic yok veya negatif (anormal durum), katma
+                if (net <= 0) return;
                 tNetMaliyet += ozet[t].maliyet;
-                tNetDeger += net * turGuncelAlisFiyati(t);
+                tNetAlisDeger += net * turGuncelAlisFiyati(t);
+                tNetSatisDeger += net * turGuncelSatisFiyati(t);
             });
 
-            const totalProfitPct = tNetMaliyet > 0 ? ((tNetDeger - tNetMaliyet) / tNetMaliyet) * 100 : 0;
+            const totalProfitPct = tNetMaliyet > 0 ? ((tNetAlisDeger - tNetMaliyet) / tNetMaliyet) * 100 : 0;
 
             document.getElementById("totalCost").innerText = "₺" + Math.round(tNetMaliyet).toLocaleString('tr-TR');
-            document.getElementById("totalValue").innerText = "₺" + Math.round(tNetDeger).toLocaleString('tr-TR');
+            document.getElementById("totalValue").innerHTML =
+                '<div style="display:flex; flex-direction:column; gap:5px; width:100%;">' +
+                    '<div style="display:flex; align-items:center; justify-content:space-between; gap:6px; white-space:nowrap;">' +
+                        '<span style="font-size:10px; color:var(--green); font-weight:600;">ALIŞ</span>' +
+                        '<span style="font-size:13px; font-weight:700; color:var(--green);">₺' + Math.round(tNetAlisDeger).toLocaleString('tr-TR') + '</span>' +
+                    '</div>' +
+                    '<div style="height:1px; background:var(--border); width:100%;"></div>' +
+                    '<div style="display:flex; align-items:center; justify-content:space-between; gap:6px; white-space:nowrap;">' +
+                        '<span style="font-size:10px; color:var(--accent-color); font-weight:600;">SATIŞ</span>' +
+                        '<span style="font-size:13px; font-weight:700; color:var(--accent-color);">₺' + Math.round(tNetSatisDeger).toLocaleString('tr-TR') + '</span>' +
+                    '</div>' +
+                '</div>';
 
             const profitEl = document.getElementById("totalProfit");
             if (tNetMaliyet === 0) {
@@ -2318,7 +2380,10 @@
                 varAdet++;
 
                 const guncelAlisFiyati = turGuncelAlisFiyati(t);
-                const guncelDeger = net * guncelAlisFiyati;
+                const guncelSatisFiyati = turGuncelSatisFiyati(t);
+                const guncelAlisDegeri = net * guncelAlisFiyati;
+                const guncelSatisDegeri = net * guncelSatisFiyati;
+                const guncelDeger = guncelAlisDegeri;
                 toplamGuncelDeger += guncelDeger;
 
                 const maliyet = ozet[t].maliyet;
@@ -2334,13 +2399,14 @@
                             <div class="item-icon" style="background:transparent; width:36px; height:36px;">${turIkonu(t)}</div>
                             <div>
                                 <div class="item-details-title">${TUR_BILGI[t].isim}</div>
-                                <div class="item-details-sub">${miktarStr} ${TUR_BILGI[t].birim} &bull; Güncel alış fiyatı: ₺${guncelAlisFiyati.toLocaleString('tr-TR')}</div>
+                                <div class="item-details-sub">${miktarStr} ${TUR_BILGI[t].birim} &bull; Alış ₺${guncelAlisFiyati.toLocaleString('tr-TR')} · Satış ₺${guncelSatisFiyati.toLocaleString('tr-TR')}</div>
                             </div>
                         </div>
                         <div class="item-right">
                             <div style="text-align:right;">
-                                <div class="item-val">₺${Math.round(guncelDeger).toLocaleString('tr-TR')}</div>
-                                ${maliyet > 0 ? `<div class="item-cost-profit"><span style="color:${karRenk}; font-weight:500;">₺${Math.round(karZarar).toLocaleString('tr-TR')} (%${karYuzde.toFixed(1)})</span></div>` : ''}
+                                <div style="font-size:12px; color:var(--green); font-weight:bold;">Alış ₺${Math.round(guncelAlisDegeri).toLocaleString('tr-TR')}</div>
+                                <div style="font-size:12px; color:var(--accent-color); font-weight:bold;">Satış ₺${Math.round(guncelSatisDegeri).toLocaleString('tr-TR')}</div>
+                                ${maliyet > 0 ? `<div class="item-cost-profit"><span style="color:${karRenk}; font-weight:500;">Kâr/Zarar ₺${Math.round(karZarar).toLocaleString('tr-TR')} (%${karYuzde.toFixed(1)})</span></div>` : ''}
                             </div>
                         </div>
                     </div>
@@ -2357,11 +2423,14 @@
                             <div class="item-icon" style="color: var(--accent-color);">💰</div>
                             <div>
                                 <div class="item-details-title">Toplam Güncel Varlık Değeri</div>
-                                <div class="item-details-sub">Elinizdeki tüm altınların güncel alış değeri</div>
+                                <div class="item-details-sub">Tüm altınların anlık alış ve satış karşılığı</div>
                             </div>
                         </div>
                         <div class="item-right">
-                            <div class="item-val" style="color: var(--accent-color); font-size: 17px;">₺${Math.round(toplamGuncelDeger).toLocaleString('tr-TR')}</div>
+                            <div style="text-align:right;">
+                                <div style="font-size:13px; color:var(--green); font-weight:bold;">Alış ₺${Math.round(toplamGuncelDeger).toLocaleString('tr-TR')}</div>
+                                <div style="font-size:13px; color:var(--accent-color); font-weight:bold;">Satış ₺${Math.round(Object.keys(TUR_BILGI).reduce((s, tur) => { const net = ozet[tur].net; return s + (net > 0 ? net * turGuncelSatisFiyati(tur) : 0); }, 0)).toLocaleString('tr-TR')}</div>
+                            </div>
                         </div>
                     </div>
                 `;
@@ -2586,7 +2655,8 @@
         let seciliGrafikPeriyot = 'gunluk'; // 'gunluk' | 'haftalik' | 'aylik' | 'yillik'
 
         const GRAFIK_TUR_BILGI = {
-            gram24: { isim: '24A Gram Altın', alis: 'gram24a', satis: 'gram24s' },
+            gram24: { isim: '24A Has', alis: 'gram24a', satis: 'gram24s' },
+            gram24_1g: { isim: '24A Gr', alis: 'gram24_1g_a', satis: 'gram24_1g_s' },
             gram22: { isim: '22A Bilezik',    alis: 'gram22a', satis: 'gram22s' },
             ceyrek: { isim: 'Çeyrek Altın',   alis: 'ceyreka', satis: 'ceyreks' },
             yarim:  { isim: 'Yarım Altın',    alis: 'yarima',  satis: 'yarims' },
@@ -2666,7 +2736,7 @@
         // Fiyat değişikliği kontrolü: son kayıtla canlı fiyatı karşılaştırır,
         // herhangi bir alanda değişiklik varsa yeni kayıt atar. Değişiklik yoksa kayıt yapmaz.
         // canliFiyatlariYukle() her çalıştığında (20 sn'de bir) tetiklenir, yani sürekli kontrol edilir.
-        const FIYAT_ANAHTARLARI = ['gram24s','gram24a','gram22s','gram22a','ceyreks','ceyreka','yarims','yarima','atas','ataa'];
+        const FIYAT_ANAHTARLARI = ['gram24s','gram24a','gram24_1g_s','gram24_1g_a','gram22s','gram22a','ceyreks','ceyreka','yarims','yarima','atas','ataa'];
         function fiyatDegisimKontrolEt() {
             if (!fiyatGecmisiYuklendi) return; // gecmis yuklenmeden yazma
             if (!canliFiyatlar || !canliFiyatlar.gram24s) return; // henuz gecerli fiyat yoksa bekle
@@ -3043,7 +3113,7 @@
         let alarmListesi = [];
 
         const ALARM_TUR_ISIM = {
-            gram24s: '24A Gram — Satış', gram24a: '24A Gram — Alış',
+            gram24s: '24A Has — Satış', gram24a: '24A Has — Alış',
             gram22s: '22A Bilezik — Satış', gram22a: '22A Bilezik — Alış',
             ceyreks: 'Çeyrek — Satış', ceyreka: 'Çeyrek — Alış',
             yarims:  'Yarım — Satış',  yarima:  'Yarım — Alış',
@@ -3817,7 +3887,8 @@
 
         // ===== ALTIN DETAY SAYFASI =====
         const TUR_DETAY = {
-            gram24: { isim: '24 Ayar Gram Altın', sKey: 'gram24s', aKey: 'gram24a' },
+            gram24: { isim: '24A Has', sKey: 'gram24s', aKey: 'gram24a' },
+            gram24_1g: { isim: '24A Gr', sKey: 'gram24_1g_s', aKey: 'gram24_1g_a' },
             gram22: { isim: '22 Ayar Bilezik',    sKey: 'gram22s', aKey: 'gram22a' },
             ceyrek: { isim: 'Çeyrek Altın',        sKey: 'ceyreks', aKey: 'ceyreka' },
             yarim:  { isim: 'Yarım Altın',          sKey: 'yarims',  aKey: 'yarima'  },
