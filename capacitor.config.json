@@ -4,5 +4,9 @@
   "webDir": "www",
   "server": {
     "androidScheme": "https"
+  },
+  "backgroundColor": "#0d0d0d",
+  "android": {
+    "adjustMarginsForEdgeToEdge": "auto"
   }
 }

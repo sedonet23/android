@@ -51,6 +51,25 @@ jobs:
           npx capacitor-assets generate --android
           npx cap sync android
 
+      - name: Durum ve gezinme çubuğu rengi (web uygulamasındaki gibi turuncu, koyu simgeler)
+        run: |
+          python3 - <<'PY'
+          p = 'android/app/src/main/res/values/styles.xml'
+          s = open(p, encoding='utf-8').read()
+          if 'statusBarColor' not in s:
+              eski = '<item name="android:background">@null</item>'
+              ek = (eski
+                  + '\n        <item name="android:windowBackground">#F5A623</item>'
+                  + '\n        <item name="android:statusBarColor">#F5A623</item>'
+                  + '\n        <item name="android:navigationBarColor">#F5A623</item>'
+                  + '\n        <item name="android:windowLightStatusBar">true</item>'
+                  + '\n        <item name="android:windowLightNavigationBar">true</item>')
+              assert s.count(eski) == 1, 'styles.xml beklenen biçimde değil'
+              s = s.replace(eski, ek)
+              open(p, 'w', encoding='utf-8').write(s)
+          print(s)
+          PY
+
       - name: Kotlin stdlib çakışmasını düzelt
         run: |
           echo "" >> android/build.gradle
