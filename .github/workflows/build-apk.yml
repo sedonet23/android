@@ -38,6 +38,12 @@ jobs:
       - name: Generate Icons
         run: npx capacitor-assets generate --android
 
+      - name: Sürüm numarasını uygulamaya yaz (uygulama içi güncelleme bununla karşılaştırır)
+        run: |
+          test "$(grep -c 'const KASAM_APK_SURUMU = 0;' www/index.html)" = "1"
+          sed -i "s/const KASAM_APK_SURUMU = 0;/const KASAM_APK_SURUMU = ${{ github.run_number }};/" www/index.html
+          grep -n "const KASAM_APK_SURUMU" www/index.html
+
       - name: Android projesini oluştur / senkronize et
         run: |
           if [ ! -d "android" ]; then
@@ -69,6 +75,25 @@ jobs:
               open(p, 'w', encoding='utf-8').write(s)
           print(s)
           PY
+
+      - name: Uygulama içi güncelleme için kurulum izni ve sürüm kodu
+        run: |
+          python3 - <<'PY'
+          p = 'android/app/src/main/AndroidManifest.xml'
+          s = open(p, encoding='utf-8').read()
+          izin = '<uses-permission android:name="android.permission.REQUEST_INSTALL_PACKAGES" />'
+          if izin not in s:
+              s = s.replace('</manifest>', '    ' + izin + '\n</manifest>')
+              open(p, 'w', encoding='utf-8').write(s)
+          g = 'android/app/build.gradle'
+          t = open(g, encoding='utf-8').read()
+          import re
+          t = re.sub(r'versionCode \d+', 'versionCode ${{ github.run_number }}', t, count=1)
+          t = re.sub(r'versionName "[^"]*"', 'versionName "1.0.${{ github.run_number }}"', t, count=1)
+          open(g, 'w', encoding='utf-8').write(t)
+          PY
+          grep -n "REQUEST_INSTALL_PACKAGES" android/app/src/main/AndroidManifest.xml
+          grep -n "versionCode\|versionName" android/app/build.gradle
 
       - name: Kotlin stdlib çakışmasını düzelt
         run: |
@@ -147,5 +172,8 @@ jobs:
         with:
           tag_name: build-${{ github.run_number }}
           name: "Kasam - Derleme #${{ github.run_number }}"
-          body: "Otomatik derleme (imzalı release). Commit: ${{ github.sha }}"
+          body: |
+            ${{ github.event.head_commit.message }}
+
+            Otomatik derleme (imzalı release). Commit: ${{ github.sha }}
           files: output/Kasam.apk

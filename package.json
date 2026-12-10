@@ -12,7 +12,8 @@
     "@capacitor/android": "^7.6.0",
     "@capacitor/app": "^7.1.0",
     "@capacitor/filesystem": "^7.1.0",
-    "@capacitor/share": "^7.0.0"
+    "@capacitor/share": "^7.0.0",
+    "@capawesome-team/capacitor-file-opener": "^7.0.1"
   },
   "devDependencies": {
     "@capacitor/cli": "^7.6.0"
